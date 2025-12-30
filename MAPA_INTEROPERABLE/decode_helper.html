@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Decode Helper</title>
+</head>
+
+<body>
+    <textarea id="encoded" style="width:100%; height:200px;"></textarea>
+    <button onclick="decode()">Decode</button>
+    <button onclick="encode()">Encode</button>
+    <textarea id="decoded" style="width:100%; height:400px;"></textarea>
+    <script>
+        function decode() {
+            var encoded = document.getElementById('encoded').value;
+            var decoded = unescape(encoded);
+            document.getElementById('decoded').value = decoded;
+        }
+
+        function encode() {
+            var decoded = document.getElementById('decoded').value;
+            var encoded = escape(decoded);
+            document.getElementById('encoded').value = encoded;
+        }
+    </script>
+</body>
+
+</html>

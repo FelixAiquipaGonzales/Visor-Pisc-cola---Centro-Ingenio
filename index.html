@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Plataforma profesional para gestión y visualización de servicios WMS interoperables. Agrega, gestiona y visualiza capas WMS personalizadas.">
+    <meta name="keywords" content="WMS, Web Map Service, GeoServer, capas WMS, mapas interactivos, geoservicios, GIS">
+    <meta name="author" content="WMS Professional Platform">
+
+    <title>Geoservicios - Áreas Idóneas para Piscigranjas | XGEOSPACE</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="icono.jpg" type="image/jpeg">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- ===========================
+             HEADER SECTION
+             =========================== -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <img src="icono.jpg" alt="XGEOSPACE Logo"
+                            style="width: 50px; height: 50px; object-fit: contain; border-radius: 8px;">
+                    </div>
+                    <div class="logo-text">
+                        <h1>XGEOSPACE</h1>
+                        <p>Áreas Idóneas para la construcción de piscigranjas en el centro piscícola de Ingenio</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn" onclick="WMSManager.exportLayers()">
+                        📥 Exportar Capas
+                    </button>
+                    <button class="btn btn-primary" onclick="document.getElementById('wmsUrl').focus()">
+                        ➕ Nueva Capa
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===========================
+             MAIN CONTENT SECTION
+             =========================== -->
+        <main class="main-content">
+            <!-- LEFT: Map Section with iframe -->
+            <section class="map-section">
+                <div class="map-container">
+                    <iframe class="map-iframe" src="MAPA_INTEROPERABLE/index.html" title="Mapa WMS Interactivo"
+                        loading="lazy" allow="geolocation"></iframe>
+                </div>
+            </section>
+
+            <!-- RIGHT: Control Panel -->
+            <aside class="control-panel">
+                <!-- ===========================
+                     ADD WMS LAYER FORM
+                     =========================== -->
+                <section class="panel-section">
+                    <div class="section-header">
+                        <h2>➕ Agregar Servicio WMS</h2>
+                        <p>Comparte tus servicios WMS de piscigranjas con otros usuarios</p>
+                    </div>
+
+                    <div class="card">
+                        <form id="addLayerForm">
+                            <!-- WMS URL Input -->
+                            <div class="form-group">
+                                <label for="wmsUrl" class="form-label">
+                                    URL del Servidor WMS *
+                                </label>
+                                <input type="url" id="wmsUrl" class="form-input"
+                                    placeholder="https://ejemplo.com/geoserver/wms" required autocomplete="off">
+                                <span class="form-hint">
+                                    Ingresa la URL completa del servicio WMS (ej: GeoServer, MapServer)
+                                </span>
+                            </div>
+
+                            <!-- Layer Name Input -->
+                            <div class="form-group">
+                                <label for="layerName" class="form-label">
+                                    Nombre de la Capa *
+                                </label>
+                                <input type="text" id="layerName" class="form-input"
+                                    placeholder="ej: workspace:layer_name" required autocomplete="off">
+                                <span class="form-hint">
+                                    Nombre técnico de la capa WMS (workspace:nombre_capa)
+                                </span>
+                            </div>
+
+                            <!-- Description Input (Optional) -->
+                            <div class="form-group">
+                                <label for="layerDescription" class="form-label">
+                                    Descripción (Opcional)
+                                </label>
+                                <input type="text" id="layerDescription" class="form-input"
+                                    placeholder="Breve descripción de la capa" autocomplete="off">
+                                <span class="form-hint">
+                                    Agrega una descripción para identificar fácilmente la capa
+                                </span>
+                            </div>
+
+                            <!-- Form Actions -->
+                            <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
+                                <button type="submit" class="btn btn-primary" style="flex: 1;">
+                                    ✅ Agregar Capa
+                                </button>
+                                <button type="button" id="clearForm" class="btn" style="flex: 0;">
+                                    🔄 Limpiar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </section>
+
+                <!-- ===========================
+                     ACTIVE WMS LAYERS LIST
+                     =========================== -->
+                <section class="panel-section">
+                    <div class="section-header">
+                        <h2>📊 Capas WMS Activas</h2>
+                        <p id="layerCount" style="font-size: 0.875rem; color: var(--color-text-muted);">0 capas</p>
+                    </div>
+
+                    <div class="card">
+                        <!-- Layer Actions Header -->
+                        <div
+                            style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--color-border);">
+                            <span style="font-size: 0.875rem; color: var(--color-text-secondary); font-weight: 600;">
+                                📋 Tus Capas WMS
+                            </span>
+                            <button class="btn" onclick="WMSManager.clearAllLayers()"
+                                style="padding: 0.5rem 0.75rem; font-size: 0.75rem;">
+                                🗑️ Eliminar Todas
+                            </button>
+                        </div>
+
+                        <!-- Layers List Container -->
+                        <div id="layersList" class="layer-list">
+                            <!-- Layers will be dynamically rendered here -->
+                            <div class="empty-state">
+                                <div class="empty-state-icon">📭</div>
+                                <p>No hay capas WMS agregadas aún.</p>
+                                <p class="text-muted" style="font-size: 0.75rem; margin-top: 0.5rem;">
+                                    Usa el formulario arriba para agregar tu primera capa WMS.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Footer Info -->
+                <div
+                    style="text-align: center; padding: 1.5rem 0; color: var(--color-text-muted); font-size: 0.75rem; border-top: 1px solid var(--color-border); margin-top: 2rem;">
+                    <p style="margin-bottom: 0.5rem;">
+                        <strong style="color: var(--color-primary);">Centro Piscícola El Ingenio</strong>
+                    </p>
+                    <p style="margin: 0; font-size: 0.7rem;">
+                        Áreas Idóneas para Construcción de Piscigranjas<br>
+                        © 2025 XGEOSPACE. Todos los derechos reservados.
+                    </p>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Custom JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
