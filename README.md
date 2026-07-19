@@ -295,11 +295,6 @@ of this software and associated documentation files...
 
 ### **XGEOSPACE**
 *Soluciones Geoespaciales Profesionales*
-
-📞 **Teléfono:** 904 013 678  
-📧 **Email:** [aiquipafelix@gmail.com](mailto:aiquipafelix@gmail.com)  
-📍 **Ubicación:** Lima, Perú
-
 ---
 
 ### **Síguenos en Redes Sociales**
